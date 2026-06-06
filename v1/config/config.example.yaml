@@ -1,0 +1,10 @@
+project_id: skilled-clover-476607-r7
+env_name: your-composer-env-name
+region: europe-west1
+credentials_path: credentials/gcs-access.json
+
+llm:
+  enabled: true
+  provider: ollama
+  url: http://localhost:11434
+  model: llama3.2:3b

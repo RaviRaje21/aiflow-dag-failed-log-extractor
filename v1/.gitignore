@@ -1,0 +1,7 @@
+credentials/gcs-access.json
+config/config.yaml
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
