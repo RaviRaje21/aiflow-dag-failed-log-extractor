@@ -1,0 +1,4 @@
+dag_id,runbook_file,owner_team,priority
+customer_sales_pipeline,customer_sales_pipeline.md,data_engineering,P1
+finance_reconciliation_pipeline,finance_reconciliation_pipeline.md,finance_ops,P1
+marketing_reporting_pipeline,marketing_reporting_pipeline.md,marketing,P2

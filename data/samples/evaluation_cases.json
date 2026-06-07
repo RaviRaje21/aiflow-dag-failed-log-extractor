@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "403_iam_customer_sales",
+    "description": "BigQuery IAM permission denied during load_to_bigquery",
+    "incident": {
+      "dag_id": "customer_sales_pipeline",
+      "task_id": "load_to_bigquery",
+      "error_message": "403 Access Denied: User does not have bigquery.tables.create permission"
+    },
+    "expected": {
+      "workflow_status": "completed",
+      "min_confidence": "medium",
+      "pattern_name": "iam_permission_denied",
+      "owner_team": "data_engineering",
+      "task_group": "bigquery_load",
+      "root_cause_keywords": ["iam", "service account", "permission"],
+      "resolution_keywords": ["bigquery", "dataeditor", "rerun"],
+      "min_recommended_steps": 2
+    }
+  },
+  {
+    "case_id": "null_threshold_customer_sales",
+    "description": "Null-rate validation failure in validate_null_rates",
+    "incident": {
+      "dag_id": "customer_sales_pipeline",
+      "task_id": "validate_null_rates",
+      "error_message": "null percentage above threshold for column customer_id"
+    },
+    "expected": {
+      "workflow_status": "completed",
+      "min_confidence": "low",
+      "pattern_name": "data_quality_null_threshold",
+      "owner_team": "data_engineering",
+      "task_group": "validation",
+      "root_cause_keywords": ["null", "upstream", "source"],
+      "resolution_keywords": ["null", "upstream", "rerun"],
+      "min_recommended_steps": 1
+    }
+  }
+]

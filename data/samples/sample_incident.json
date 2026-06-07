@@ -1,0 +1,12 @@
+{
+  "ticket_id": "INC-2026-0001842",
+  "dagId": "customer_sales_pipeline",
+  "failed_task_id": "load_to_bigquery",
+  "errorMessage": "403 Access Denied: User does not have bigquery.tables.create permission",
+  "composer_environment": "composer-prod-eu",
+  "project_id": "acme-analytics-prod",
+  "region": "europe-west1",
+  "run_id": "manual__2026-06-06T06:30:00+00:00",
+  "execution_date": "2026-06-05",
+  "log_url": "https://console.cloud.google.com/composer/..."
+}

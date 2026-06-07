@@ -1,0 +1,1304 @@
+{
+  "phase": "step_15_document_chunking",
+  "source_type": "all",
+  "document_count": 49,
+  "chunk_count": 80,
+  "chunk_size": 800,
+  "chunk_overlap": 100,
+  "chunks_file_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\chunks\\document_chunks.json",
+  "chunks": [
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:dag_name:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "DAG Name",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "`customer_sales_pipeline`",
+      "char_count": 25,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:business_purpose:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Business Purpose",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "Loads daily customer sales transactions from GCS, validates data quality, transforms records, and loads curated tables into BigQuery for revenue reporting.",
+      "char_count": 155,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:upstream_dependencies:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Upstream Dependencies",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- GCS bucket: `gs://raw-sales-data/daily/`\n- Upstream DAG: `customer_master_ingestion` (must complete before 06:00 UTC)\n- External vendor file delivery by 05:30 UTC",
+      "char_count": 164,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:downstream_dependencies:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Downstream Dependencies",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- `executive_revenue_dashboard` (Tableau)\n- `finance_reconciliation_pipeline`\n- `customer_lifetime_value_batch`",
+      "char_count": 111,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:schedule:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Schedule",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Cron: `30 6 * * *` (06:30 UTC daily)\n- Catchup: disabled",
+      "char_count": 58,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:sla:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "SLA",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Completion by 08:00 UTC\n- Data freshness: T-1 (previous day)\n- Maximum tolerated delay: 60 minutes",
+      "char_count": 100,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:task_descriptions:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Task Descriptions",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "| Task ID | Purpose |\n|---------|---------|\n| `check_upstream_file` | Verifies source file exists in GCS |\n| `ingest_sales_csv` | Loads raw CSV into staging table |\n| `validate_schema` | Checks required columns and data types |\n| `validate_null_rates` | Ensures null percentage is below threshold |\n| `transform_sales_records` | Applies business rules and deduplication |\n| `load_to_bigquery` | Writes curated data to `curated.sales_daily` |\n| `run_data_quality_checks` | Executes post-load quality rules |\n| `notify_success` | Sends success notification to Slack |",
+      "char_count": 565,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:common_failure_scenarios:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Common Failure Scenarios",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "1. **Missing upstream file** in GCS before ingestion starts.\n2. **Schema drift** when vendor adds or renames columns.\n3. **Null-rate threshold breach** in `validate_null_rates`.\n4. **BigQuery permission errors** in `load_to_bigquery` (403 Access Denied).\n5. **Quota exceeded** during high-concurrency load windows.",
+      "char_count": 314,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:root_cause_examples:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Root Cause Examples",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- `403 Access Denied`: Composer worker service account missing `bigquery.dataEditor` on dataset `curated`.\n- `null percentage above threshold`: upstream feed missing `customer_id` for partial file.\n- `File not found`: vendor delivered file late or to wrong bucket prefix.",
+      "char_count": 271,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:resolution_steps:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Resolution Steps",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "### For `load_to_bigquery` 403 Access Denied\n\n1. Identify Composer environment worker service account.\n2. Confirm dataset-level IAM on `curated` includes `roles/bigquery.dataEditor`.\n3. Wait 2-5 minutes for IAM propagation.\n4. Clear failed task and rerun from `load_to_bigquery`.\n\n### For null-rate failure\n\n1. Compare current and previous raw file row counts.\n2. Inspect null-heavy columns in staging table.\n3. Coordinate with vendor if source feed is incomplete.\n4. Rerun after source correction or approved threshold exception.",
+      "char_count": 530,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:escalation_matrix:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Escalation Matrix",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "| Condition | Escalate To | Target Response |\n|-----------|-------------|-----------------|\n| IAM fix needed | Cloud IAM team | 30 minutes |\n| Vendor feed delay | Sales Data Operations | 45 minutes |\n| SLA breach > 60 min | Data Engineering On-Call | Immediate |\n| Repeated BigQuery quota failures | Platform Engineering | 60 minutes |",
+      "char_count": 335,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:validation_checklist:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Validation Checklist",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- [ ] Upstream file exists for expected business date\n- [ ] Staging row count within expected range (+/- 10%)\n- [ ] `curated.sales_daily` partition loaded for business date\n- [ ] Data quality checks passed\n- [ ] Downstream dashboard refresh confirmed",
+      "char_count": 250,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:customer_sales_pipeline:recovery_procedures:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\customer_sales_pipeline.md",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "Recovery Procedures",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "1. Pause downstream consumers if bad data risk exists.\n2. Fix root cause (IAM, source file, schema, or quality issue).\n3. Clear failed tasks from first failing task onward.\n4. Rerun DAG and monitor task durations.\n5. Validate curated table metrics and notify stakeholders.",
+      "char_count": 272,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "runbook_file": "customer_sales_pipeline.md",
+        "owner_team": "data_engineering",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:dag_name:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "DAG Name",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "`finance_reconciliation_pipeline`",
+      "char_count": 33,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:business_purpose:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Business Purpose",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "Reconciles daily sales totals between operational systems and finance ledger tables.",
+      "char_count": 84,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:upstream_dependencies:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Upstream Dependencies",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- `customer_sales_pipeline` curated table `curated.sales_daily`\n- Finance ledger export in GCS",
+      "char_count": 94,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:downstream_dependencies:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Downstream Dependencies",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Month-end close reporting workflow",
+      "char_count": 36,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:schedule:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Schedule",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Cron: `0 8 * * *` (08:00 UTC daily)",
+      "char_count": 37,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:sla:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "SLA",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Completion by 10:00 UTC",
+      "char_count": 25,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:task_descriptions:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Task Descriptions",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "| Task ID | Purpose |\n|---------|---------|\n| `extract_ledger_data` | Loads finance ledger export |\n| `extract_sales_totals` | Aggregates sales totals from curated tables |\n| `compare_totals` | Compares operational vs ledger totals |\n| `publish_reconciliation_report` | Writes report to BigQuery and GCS |",
+      "char_count": 305,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:common_failure_scenarios:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Common Failure Scenarios",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "1. Mismatch between sales and ledger totals.\n2. Missing ledger export file.\n3. Late upstream `customer_sales_pipeline` completion.",
+      "char_count": 130,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:root_cause_examples:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Root Cause Examples",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Upstream DAG delay caused stale sales totals.\n- Ledger file delivered with wrong currency format.",
+      "char_count": 99,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:resolution_steps:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Resolution Steps",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "1. Confirm `customer_sales_pipeline` succeeded for same business date.\n2. Validate ledger file checksum and business date partition.\n3. Rerun reconciliation after upstream correction.",
+      "char_count": 183,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:escalation_matrix:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Escalation Matrix",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "| Condition | Escalate To | Target Response |\n|-----------|-------------|-----------------|\n| Ledger file missing | Finance Operations | 30 minutes |\n| Persistent mismatch | Finance Analytics Lead | 60 minutes |",
+      "char_count": 211,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:validation_checklist:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Validation Checklist",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- [ ] Sales and ledger totals difference below threshold\n- [ ] Reconciliation report partition created",
+      "char_count": 102,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:finance_reconciliation_pipeline:recovery_procedures:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\finance_reconciliation_pipeline.md",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "Recovery Procedures",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "1. Identify mismatch source system.\n2. Correct source data or mapping rules.\n3. Rerun from failing task and validate report output.",
+      "char_count": 131,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "runbook_file": "finance_reconciliation_pipeline.md",
+        "owner_team": "finance_ops",
+        "priority": "P1"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:dag_name:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "DAG Name",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "`marketing_reporting_pipeline`",
+      "char_count": 30,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:business_purpose:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Business Purpose",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "Builds campaign performance reporting tables for marketing analytics dashboards.",
+      "char_count": 80,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:upstream_dependencies:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Upstream Dependencies",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Ad platform ingestion DAGs\n- Customer attribution table",
+      "char_count": 57,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:downstream_dependencies:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Downstream Dependencies",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Marketing dashboard in Looker",
+      "char_count": 31,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:schedule:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Schedule",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Cron: `0 9 * * *` (09:00 UTC daily)",
+      "char_count": 37,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:sla:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "SLA",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Completion by 11:00 UTC",
+      "char_count": 25,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:task_descriptions:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Task Descriptions",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "| Task ID | Purpose |\n|---------|---------|\n| `load_campaign_events` | Loads campaign event staging data |\n| `build_attribution_model` | Builds attribution metrics |\n| `publish_marketing_mart` | Publishes reporting mart table |",
+      "char_count": 227,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:common_failure_scenarios:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Common Failure Scenarios",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "1. Attribution source table missing partition.\n2. Campaign event schema changes.",
+      "char_count": 80,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:root_cause_examples:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Root Cause Examples",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- Upstream ingestion delay left missing partition for current date.",
+      "char_count": 67,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:resolution_steps:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Resolution Steps",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "1. Verify upstream ingestion DAG success.\n2. Backfill missing partition if required.\n3. Rerun failed task.",
+      "char_count": 106,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:escalation_matrix:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Escalation Matrix",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "| Condition | Escalate To | Target Response |\n|-----------|-------------|-----------------|\n| Attribution data missing | Marketing Data Team | 45 minutes |",
+      "char_count": 155,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:validation_checklist:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Validation Checklist",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "- [ ] Campaign event partition exists\n- [ ] Reporting mart refresh completed",
+      "char_count": 76,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "runbook:marketing_reporting_pipeline:recovery_procedures:0",
+      "source_type": "runbook",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\runbooks\\marketing_reporting_pipeline.md",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "Recovery Procedures",
+      "chunk_index": 0,
+      "split_method": "runbook_section_char",
+      "text": "1. Backfill upstream data.\n2. Clear failed tasks and rerun DAG.",
+      "char_count": 63,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "runbook_file": "marketing_reporting_pipeline.md",
+        "owner_team": "marketing",
+        "priority": "P2"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:0",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 0,
+      "split_method": "dag_logical_block",
+      "text": "\"\"\"\nCustomer Sales Pipeline DAG\n\nBusiness purpose:\n    Load daily customer sales transactions, validate quality, transform records,\n    and publish curated sales tables to BigQuery.\n\nLearning notes:\n    - This file is sample DAG source code for the incident agent learning project.\n    - It is not deployed to Composer in this repository.\n    - Task groups mirror the operational runbook structure.\n\"\"\"\n\nfrom datetime import datetime\n\nfrom airflow import DAG\nfrom airflow.providers.standard.operators.empty import EmptyOperator\nfrom airflow.providers.standard.operators.python import PythonOperator\nfrom airflow.utils.task_group import TaskGroup\n\n\n# -----------------------------------------------------------------------------\n# Python callable functions used by tasks\n# Each function simulates one",
+      "char_count": 799,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:1",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 1,
+      "split_method": "dag_logical_block",
+      "text": "---------------------------\n# Python callable functions used by tasks\n# Each function simulates one step in the production pipeline.\n# -----------------------------------------------------------------------------",
+      "char_count": 212,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:2",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 2,
+      "split_method": "dag_logical_block",
+      "text": "def check_upstream_file():\n    \"\"\"Verify the expected sales CSV exists in the raw GCS bucket.\"\"\"\n    print(\"Checking upstream file in gs://raw-sales-data/daily/\")",
+      "char_count": 162,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:3",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 3,
+      "split_method": "dag_logical_block",
+      "text": "def ingest_sales_csv():\n    \"\"\"Load the raw CSV file into a staging table.\"\"\"\n    print(\"Ingesting sales CSV into staging.sales_raw\")",
+      "char_count": 133,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:4",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 4,
+      "split_method": "dag_logical_block",
+      "text": "def archive_raw_file():\n    \"\"\"Move processed raw file to archive prefix for auditability.\"\"\"\n    print(\"Archiving raw file to gs://raw-sales-data/archive/\")",
+      "char_count": 157,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:5",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 5,
+      "split_method": "dag_logical_block",
+      "text": "def validate_schema():\n    \"\"\"Validate required columns and data types in staging data.\"\"\"\n    print(\"Validating schema for staging.sales_raw\")",
+      "char_count": 143,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:6",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 6,
+      "split_method": "dag_logical_block",
+      "text": "def validate_null_rates():\n    \"\"\"Ensure null percentage is below configured threshold.\"\"\"\n    print(\"Validating null rates for customer_id and order_id\")",
+      "char_count": 154,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:7",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 7,
+      "split_method": "dag_logical_block",
+      "text": "def validate_duplicate_keys():\n    \"\"\"Check duplicate business keys before transformation.\"\"\"\n    print(\"Validating duplicate order_id values\")",
+      "char_count": 143,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:8",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 8,
+      "split_method": "dag_logical_block",
+      "text": "def transform_sales_records():\n    \"\"\"Apply business rules, currency normalization, and deduplication.\"\"\"\n    print(\"Transforming sales records\")",
+      "char_count": 145,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:9",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 9,
+      "split_method": "dag_logical_block",
+      "text": "def enrich_customer_attributes():\n    \"\"\"Join customer attributes needed for downstream reporting.\"\"\"\n    print(\"Enriching customer attributes\")",
+      "char_count": 144,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:10",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 10,
+      "split_method": "dag_logical_block",
+      "text": "def prepare_bigquery_load():\n    \"\"\"Build final curated dataframe/table structure for BigQuery load.\"\"\"\n    print(\"Preparing curated sales table structure\")",
+      "char_count": 156,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:11",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 11,
+      "split_method": "dag_logical_block",
+      "text": "def load_to_bigquery():\n    \"\"\"\n    Load curated records into BigQuery table curated.sales_daily.\n\n    Common failure:\n        403 Access Denied when worker service account lacks dataset IAM role.\n    \"\"\"\n    # Simulated failure path for learning and testing.\n    raise PermissionError(\n        \"403 Access Denied: User does not have bigquery.tables.create permission\"\n    )",
+      "char_count": 374,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:12",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 12,
+      "split_method": "dag_logical_block",
+      "text": "def run_data_quality_checks():\n    \"\"\"Execute post-load checks such as row count and metric thresholds.\"\"\"\n    print(\"Running post-load data quality checks\")",
+      "char_count": 157,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:13",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 13,
+      "split_method": "dag_logical_block",
+      "text": "def publish_lineage_metadata():\n    \"\"\"Publish lineage metadata for governance and audit dashboards.\"\"\"\n    print(\"Publishing lineage metadata\")",
+      "char_count": 144,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:14",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 14,
+      "split_method": "dag_logical_block",
+      "text": "def notify_success():\n    \"\"\"Send Slack notification when the DAG completes successfully.\"\"\"\n    print(\"Sending success notification to #data-ops-alerts\")",
+      "char_count": 154,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:15",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 15,
+      "split_method": "dag_logical_block",
+      "text": "def notify_on_failure(context):\n    \"\"\"Failure callback to open an ITSM ticket and alert on-call.\"\"\"\n    task_instance = context.get(\"task_instance\")\n    print(\n        \"Failure callback triggered for task: \"\n        f\"{task_instance.task_id if task_instance else 'unknown'}\"\n    )\n\n\n# -----------------------------------------------------------------------------\n# DAG definition\n# -----------------------------------------------------------------------------\n\ndefault_args = {\n    \"owner\": \"data-engineering\",\n    \"depends_on_past\": False,\n    \"retries\": 1,\n    \"on_failure_callback\": notify_on_failure,\n}\n\n\nwith DAG(\n    dag_id=\"customer_sales_pipeline\",\n    default_args=default_args,\n    description=\"Daily customer sales ingestion and BigQuery publishing pipeline\",\n    schedule=\"30 6 * * *\",",
+      "char_count": 798,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:16",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 16,
+      "split_method": "dag_logical_block",
+      "text": "tion=\"Daily customer sales ingestion and BigQuery publishing pipeline\",\n    schedule=\"30 6 * * *\",\n    start_date=datetime(2024, 1, 1),\n    catchup=False,\n    tags=[\"sales\", \"bigquery\", \"p1\"],\n) as dag:\n    start_pipeline = EmptyOperator(task_id=\"start_pipeline\")\n\n    # Task Group 1: ingestion",
+      "char_count": 294,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:17",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 17,
+      "split_method": "dag_logical_block",
+      "text": "with TaskGroup(group_id=\"ingestion\") as ingestion_group:\n        check_upstream_file_task = PythonOperator(\n            task_id=\"check_upstream_file\",\n            python_callable=check_upstream_file,\n        )\n        ingest_sales_csv_task = PythonOperator(\n            task_id=\"ingest_sales_csv\",\n            python_callable=ingest_sales_csv,\n        )\n        archive_raw_file_task = PythonOperator(\n            task_id=\"archive_raw_file\",\n            python_callable=archive_raw_file,\n        )\n        check_upstream_file_task >> ingest_sales_csv_task >> archive_raw_file_task\n\n    # Task Group 2: validation",
+      "char_count": 612,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:18",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 18,
+      "split_method": "dag_logical_block",
+      "text": "with TaskGroup(group_id=\"validation\") as validation_group:\n        validate_schema_task = PythonOperator(\n            task_id=\"validate_schema\",\n            python_callable=validate_schema,\n        )\n        validate_null_rates_task = PythonOperator(\n            task_id=\"validate_null_rates\",\n            python_callable=validate_null_rates,\n        )\n        validate_duplicate_keys_task = PythonOperator(\n            task_id=\"validate_duplicate_keys\",\n            python_callable=validate_duplicate_keys,\n        )\n        validate_schema_task >> validate_null_rates_task >> validate_duplicate_keys_task\n\n    # Task Group 3: transformation",
+      "char_count": 642,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:19",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 19,
+      "split_method": "dag_logical_block",
+      "text": "with TaskGroup(group_id=\"transformation\") as transformation_group:\n        transform_sales_records_task = PythonOperator(\n            task_id=\"transform_sales_records\",\n            python_callable=transform_sales_records,\n        )\n        enrich_customer_attributes_task = PythonOperator(\n            task_id=\"enrich_customer_attributes\",\n            python_callable=enrich_customer_attributes,\n        )\n        transform_sales_records_task >> enrich_customer_attributes_task\n\n    # Task Group 4: BigQuery publishing",
+      "char_count": 518,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:20",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 20,
+      "split_method": "dag_logical_block",
+      "text": "with TaskGroup(group_id=\"bigquery_load\") as bigquery_group:\n        prepare_bigquery_load_task = PythonOperator(\n            task_id=\"prepare_bigquery_load\",\n            python_callable=prepare_bigquery_load,\n        )\n        load_to_bigquery_task = PythonOperator(\n            task_id=\"load_to_bigquery\",\n            python_callable=load_to_bigquery,\n        )\n        run_data_quality_checks_task = PythonOperator(\n            task_id=\"run_data_quality_checks\",\n            python_callable=run_data_quality_checks,\n        )\n        publish_lineage_metadata_task = PythonOperator(\n            task_id=\"publish_lineage_metadata\",\n            python_callable=publish_lineage_metadata,\n        )\n        (\n            prepare_bigquery_load_task\n            >> load_to_bigquery_task\n            >> run",
+      "char_count": 800,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:21",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 21,
+      "split_method": "dag_logical_block",
+      "text": "(\n            prepare_bigquery_load_task\n            >> load_to_bigquery_task\n            >> run_data_quality_checks_task\n            >> publish_lineage_metadata_task\n        )\n\n    # Task Group 5: notifications",
+      "char_count": 211,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:customer_sales_pipeline:full_source:22",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\customer_sales_pipeline.py",
+      "document_id": "customer_sales_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 22,
+      "split_method": "dag_logical_block",
+      "text": "with TaskGroup(group_id=\"notifications\") as notification_group:\n        notify_success_task = PythonOperator(\n            task_id=\"notify_success\",\n            python_callable=notify_success,\n        )\n\n    end_pipeline = EmptyOperator(task_id=\"end_pipeline\")\n\n    # Cross-group dependencies\n    start_pipeline >> ingestion_group\n    ingestion_group >> validation_group\n    validation_group >> transformation_group\n    transformation_group >> bigquery_group\n    bigquery_group >> notification_group\n    notification_group >> end_pipeline",
+      "char_count": 537,
+      "metadata": {
+        "dag_id": "customer_sales_pipeline",
+        "file_name": "customer_sales_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:finance_reconciliation_pipeline:full_source:0",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\finance_reconciliation_pipeline.py",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 0,
+      "split_method": "dag_logical_block",
+      "text": "\"\"\"Sample finance reconciliation DAG source for learning and testing.\"\"\"\n\nfrom datetime import datetime\n\nfrom airflow import DAG\nfrom airflow.providers.standard.operators.python import PythonOperator",
+      "char_count": 199,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "file_name": "finance_reconciliation_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:finance_reconciliation_pipeline:full_source:1",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\finance_reconciliation_pipeline.py",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 1,
+      "split_method": "dag_logical_block",
+      "text": "def extract_ledger_data():\n    print(\"Extracting finance ledger data\")",
+      "char_count": 70,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "file_name": "finance_reconciliation_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:finance_reconciliation_pipeline:full_source:2",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\finance_reconciliation_pipeline.py",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 2,
+      "split_method": "dag_logical_block",
+      "text": "def extract_sales_totals():\n    print(\"Extracting sales totals from curated tables\")",
+      "char_count": 84,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "file_name": "finance_reconciliation_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:finance_reconciliation_pipeline:full_source:3",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\finance_reconciliation_pipeline.py",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 3,
+      "split_method": "dag_logical_block",
+      "text": "def compare_totals():\n    print(\"Comparing operational and ledger totals\")",
+      "char_count": 74,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "file_name": "finance_reconciliation_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:finance_reconciliation_pipeline:full_source:4",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\finance_reconciliation_pipeline.py",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 4,
+      "split_method": "dag_logical_block",
+      "text": "def publish_reconciliation_report():\n    print(\"Publishing reconciliation report\")\n\n\nwith DAG(\n    dag_id=\"finance_reconciliation_pipeline\",\n    description=\"Daily finance reconciliation pipeline\",\n    schedule=\"0 8 * * *\",\n    start_date=datetime(2024, 1, 1),\n    catchup=False,\n    tags=[\"finance\", \"p1\"],\n) as dag:\n    extract_ledger_data_task = PythonOperator(\n        task_id=\"extract_ledger_data\",\n        python_callable=extract_ledger_data,\n    )\n    extract_sales_totals_task = PythonOperator(\n        task_id=\"extract_sales_totals\",\n        python_callable=extract_sales_totals,\n    )\n    compare_totals_task = PythonOperator(\n        task_id=\"compare_totals\",\n        python_callable=compare_totals,\n    )\n    publish_reconciliation_report_task = PythonOperator(\n        task_id=\"publish_r",
+      "char_count": 800,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "file_name": "finance_reconciliation_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:finance_reconciliation_pipeline:full_source:5",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\finance_reconciliation_pipeline.py",
+      "document_id": "finance_reconciliation_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 5,
+      "split_method": "dag_logical_block",
+      "text": "re_totals,\n    )\n    publish_reconciliation_report_task = PythonOperator(\n        task_id=\"publish_reconciliation_report\",\n        python_callable=publish_reconciliation_report,\n    )\n\n    (\n        extract_ledger_data_task\n        >> extract_sales_totals_task\n        >> compare_totals_task\n        >> publish_reconciliation_report_task\n    )",
+      "char_count": 343,
+      "metadata": {
+        "dag_id": "finance_reconciliation_pipeline",
+        "file_name": "finance_reconciliation_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:marketing_reporting_pipeline:full_source:0",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\marketing_reporting_pipeline.py",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 0,
+      "split_method": "dag_logical_block",
+      "text": "\"\"\"Sample marketing reporting DAG source for learning and testing.\"\"\"\n\nfrom datetime import datetime\n\nfrom airflow import DAG\nfrom airflow.providers.standard.operators.python import PythonOperator",
+      "char_count": 196,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "file_name": "marketing_reporting_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:marketing_reporting_pipeline:full_source:1",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\marketing_reporting_pipeline.py",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 1,
+      "split_method": "dag_logical_block",
+      "text": "def load_campaign_events():\n    print(\"Loading campaign events\")",
+      "char_count": 64,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "file_name": "marketing_reporting_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:marketing_reporting_pipeline:full_source:2",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\marketing_reporting_pipeline.py",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 2,
+      "split_method": "dag_logical_block",
+      "text": "def build_attribution_model():\n    print(\"Building attribution model\")",
+      "char_count": 70,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "file_name": "marketing_reporting_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:marketing_reporting_pipeline:full_source:3",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\marketing_reporting_pipeline.py",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 3,
+      "split_method": "dag_logical_block",
+      "text": "def publish_marketing_mart():\n    print(\"Publishing marketing mart\")\n\n\nwith DAG(\n    dag_id=\"marketing_reporting_pipeline\",\n    description=\"Daily marketing reporting pipeline\",\n    schedule=\"0 9 * * *\",\n    start_date=datetime(2024, 1, 1),\n    catchup=False,\n    tags=[\"marketing\", \"p2\"],\n) as dag:\n    load_campaign_events_task = PythonOperator(\n        task_id=\"load_campaign_events\",\n        python_callable=load_campaign_events,\n    )\n    build_attribution_model_task = PythonOperator(\n        task_id=\"build_attribution_model\",\n        python_callable=build_attribution_model,\n    )\n    publish_marketing_mart_task = PythonOperator(\n        task_id=\"publish_marketing_mart\",\n        python_callable=publish_marketing_mart,\n    )\n\n    (\n        load_campaign_events_task\n        >> build_attribu",
+      "char_count": 800,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "file_name": "marketing_reporting_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "dag:marketing_reporting_pipeline:full_source:4",
+      "source_type": "dag",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\dags\\marketing_reporting_pipeline.py",
+      "document_id": "marketing_reporting_pipeline",
+      "section_title": "full_source",
+      "chunk_index": 4,
+      "split_method": "dag_logical_block",
+      "text": "able=publish_marketing_mart,\n    )\n\n    (\n        load_campaign_events_task\n        >> build_attribution_model_task\n        >> publish_marketing_mart_task\n    )",
+      "char_count": 160,
+      "metadata": {
+        "dag_id": "marketing_reporting_pipeline",
+        "file_name": "marketing_reporting_pipeline.py"
+      }
+    },
+    {
+      "chunk_id": "knowledge_base:kb_article_1:airflow_task_timeout_troubleshooting:0",
+      "source_type": "knowledge_base",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\knowledge_base\\knowledge_base.db",
+      "document_id": "kb_article_1",
+      "section_title": "Airflow Task Timeout Troubleshooting",
+      "chunk_index": 0,
+      "split_method": "knowledge_article_char",
+      "text": "When an Airflow task times out, check task execution_timeout, worker queue depth, and whether upstream extract steps are slow.",
+      "char_count": 126,
+      "metadata": {
+        "article_id": 1,
+        "title": "Airflow Task Timeout Troubleshooting",
+        "category": "airflow_failure",
+        "tags": "airflow,timeout,task_failure"
+      }
+    },
+    {
+      "chunk_id": "knowledge_base:kb_article_2:composer_environment_maintenance_windows:0",
+      "source_type": "knowledge_base",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\knowledge_base\\knowledge_base.db",
+      "document_id": "kb_article_2",
+      "section_title": "Composer Environment Maintenance Windows",
+      "chunk_index": 0,
+      "split_method": "knowledge_article_char",
+      "text": "Composer maintenance can restart Airflow components. Check GCP status and Composer release notes before rerunning DAGs.",
+      "char_count": 119,
+      "metadata": {
+        "article_id": 2,
+        "title": "Composer Environment Maintenance Windows",
+        "category": "composer_failure",
+        "tags": "composer,maintenance,scheduler"
+      }
+    },
+    {
+      "chunk_id": "knowledge_base:kb_article_3:bigquery_quota_and_rate_limit_handling:0",
+      "source_type": "knowledge_base",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\knowledge_base\\knowledge_base.db",
+      "document_id": "kb_article_3",
+      "section_title": "BigQuery Quota and Rate Limit Handling",
+      "chunk_index": 0,
+      "split_method": "knowledge_article_char",
+      "text": "BigQuery load jobs can fail when project quotas are exceeded. Review slot usage, job concurrency, and table write limits.",
+      "char_count": 121,
+      "metadata": {
+        "article_id": 3,
+        "title": "BigQuery Quota and Rate Limit Handling",
+        "category": "bigquery_failure",
+        "tags": "bigquery,quota,load_job"
+      }
+    },
+    {
+      "chunk_id": "knowledge_base:kb_article_4:iam_permissions_for_composer_workloads:0",
+      "source_type": "knowledge_base",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\knowledge_base\\knowledge_base.db",
+      "document_id": "kb_article_4",
+      "section_title": "IAM Permissions for Composer Workloads",
+      "chunk_index": 0,
+      "split_method": "knowledge_article_char",
+      "text": "Composer tasks often use a worker service account. Verify roles like bigquery.dataEditor and storage.objectViewer.",
+      "char_count": 114,
+      "metadata": {
+        "article_id": 4,
+        "title": "IAM Permissions for Composer Workloads",
+        "category": "iam_permission",
+        "tags": "iam,service_account,permissions"
+      }
+    },
+    {
+      "chunk_id": "knowledge_base:kb_article_5:network_connectivity_for_composer_to_gcp_services:0",
+      "source_type": "knowledge_base",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\knowledge_base\\knowledge_base.db",
+      "document_id": "kb_article_5",
+      "section_title": "Network Connectivity for Composer to GCP Services",
+      "chunk_index": 0,
+      "split_method": "knowledge_article_char",
+      "text": "Private IP Composer environments need VPC routes and firewall rules for BigQuery, GCS, and Secret Manager endpoints.",
+      "char_count": 116,
+      "metadata": {
+        "article_id": 5,
+        "title": "Network Connectivity for Composer to GCP Services",
+        "category": "network_issue",
+        "tags": "network,vpc,firewall"
+      }
+    },
+    {
+      "chunk_id": "knowledge_base:kb_article_6:data_quality_null_threshold_failures:0",
+      "source_type": "knowledge_base",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\knowledge_base\\knowledge_base.db",
+      "document_id": "kb_article_6",
+      "section_title": "Data Quality Null Threshold Failures",
+      "chunk_index": 0,
+      "split_method": "knowledge_article_char",
+      "text": "Null-rate checks fail when upstream ingestion sends incomplete rows. Compare source row counts and schema drift before rerunning.",
+      "char_count": 129,
+      "metadata": {
+        "article_id": 6,
+        "title": "Data Quality Null Threshold Failures",
+        "category": "data_quality_issue",
+        "tags": "data_quality,null_check,validation"
+      }
+    },
+    {
+      "chunk_id": "knowledge_base:kb_article_7:upstream_dag_dependency_failures:0",
+      "source_type": "knowledge_base",
+      "source_path": "C:\\Users\\Shree\\Documents\\Rahul\\aiflow-dag-failed-log-extractor\\data\\knowledge_base\\knowledge_base.db",
+      "document_id": "kb_article_7",
+      "section_title": "Upstream DAG Dependency Failures",
+      "chunk_index": 0,
+      "split_method": "knowledge_article_char",
+      "text": "Downstream DAGs fail when ExternalTaskSensor times out. Confirm upstream DAG schedule and latest successful run.",
+      "char_count": 112,
+      "metadata": {
+        "article_id": 7,
+        "title": "Upstream DAG Dependency Failures",
+        "category": "dependency_failure",
+        "tags": "dependency,external_task_sensor,upstream_dag"
+      }
+    }
+  ],
+  "status": "completed"
+}

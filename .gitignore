@@ -4,5 +4,14 @@ __pycache__/
 *.pyc
 .env
 
+logs/*.log
+logs/*.log.*
+
+data/knowledge_base/*.db
+data/knowledge_base/*.db-journal
+
 v1/credentials/gcs-access.json
 v1/config/config.yaml
+v2/credentials/gcs-access.json
+v2/config/config.yaml
+credentials/gcs-access.json
